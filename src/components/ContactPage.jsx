@@ -1,9 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import emailjs from '@emailjs/browser'
+import { getBuilderContent } from '../builder.js'
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const CONTACT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+// Defaults match the original design exactly — these are used until/unless
+// a "contact-hero" entry is published in Builder.io.
+const defaultHero = {
+  heading: 'Contact Us',
+  subtext:
+    'Chistats ensures you move from reactive firefighting to systemic audit-readiness.',
+  buttonLabel: 'Read more',
+  backgroundColor: '#4B39EF',
+}
 
 const initialState = {
   firstName: '',
@@ -18,6 +29,19 @@ const initialState = {
 export default function ContactPage() {
   const [formData, setFormData] = useState(initialState)
   const [status, setStatus] = useState({ state: 'idle', message: '' })
+  const [hero, setHero] = useState(defaultHero)
+
+  useEffect(() => {
+    let isMounted = true
+    getBuilderContent('contact-hero').then((data) => {
+      if (isMounted && data) {
+        setHero({ ...defaultHero, ...data })
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -66,7 +90,10 @@ export default function ContactPage() {
   }
 
   return (
-    <section className="relative w-full overflow-hidden bg-brandPurple">
+    <section
+      className="relative w-full overflow-hidden"
+      style={{ backgroundColor: hero.backgroundColor }}
+    >
       {/* Diagonal stripe pattern background, matching reference */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -79,10 +106,11 @@ export default function ContactPage() {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:py-24 lg:px-8">
         {/* Left column */}
         <div className="text-white">
-          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Contact Us</h1>
+          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+            {hero.heading}
+          </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
-            Chistats ensures you move from reactive firefighting to systemic
-            audit-readiness.
+            {hero.subtext}
           </p>
         </div>
 
@@ -175,7 +203,7 @@ export default function ContactPage() {
               disabled={status.state === 'loading'}
               className="mt-8 rounded-lg bg-brandPurpleLight px-8 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brandPurple disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {status.state === 'loading' ? 'Sending...' : 'Read more'}
+              {status.state === 'loading' ? 'Sending...' : hero.buttonLabel}
             </button>
           </form>
         </div>

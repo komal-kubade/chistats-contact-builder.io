@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@builder.io/sdk": "^6.3.1",
     "@emailjs/browser": "^4.3.3",
     "lucide-react": "^0.400.0",
     "react": "^18.3.1",
