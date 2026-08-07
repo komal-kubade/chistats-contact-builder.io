@@ -11,7 +11,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const defaultHero = {
   heading: 'Contact Us',
   subtext:
-    'Chistats ensures you move from reactive firefighting to systemic audit-readiness.',
+    'Build a proactive compliance strategy with smarter workflows, stronger controls, and continuous audit readiness.',
   buttonLabel: 'Read more',
   backgroundColor: '#4B39EF',
 }
