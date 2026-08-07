@@ -115,7 +115,13 @@ export default function ContactPage() {
         </div>
 
         {/* Right column - form card */}
-        <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+        <div className="relative rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2Fe06ea3dfce1c4bd0b2bbf337f019f892%2Fad5a22d6357c49838cded7d997819a6f"
+            alt=""
+            aria-hidden="true"
+            className="absolute right-5 top-5 h-8 w-8 sm:right-7 sm:top-7"
+          />
           <form onSubmit={handleSubmit} noValidate>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field
